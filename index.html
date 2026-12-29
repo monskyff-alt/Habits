@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Habit Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@600&family=Pixelify+Sans&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#bcdcff;--panel:#fffaf0;--ink:#2b2260;--go:#23803a;--goink:#fff;--empty:#e6def5;--hi:#ffd43b;--dot:#ffffff55}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15112f;--panel:#2a2360;--ink:#f4f0ff;--go:#63e07f;--goink:#10230f;--empty:#423a82;--hi:#6b47d6;--dot:#ffffff0a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#15112f;--panel:#2a2360;--ink:#f4f0ff;--go:#63e07f;--goink:#10230f;--empty:#423a82;--hi:#6b47d6;--dot:#ffffff0a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) conic-gradient(var(--dot) 25%,transparent 0 50%,var(--dot) 0 75%,transparent 0) 0 0/24px 24px;color:var(--ink);font:22px/1.2 VT323,monospace}
+main{max-width:440px;margin:auto;padding:14px 14px 90px}
+h1,h2,nav button{font-family:"Press Start 2P",monospace;line-height:1.5}
+h1{font-size:18px;margin:4px 0 14px;text-align:center}h2{font-size:12px;margin:0 0 12px}
+section{background:var(--panel);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:12px;margin:0 6px 18px 0}
+button,input{font:inherit;color:var(--ink);background:var(--panel);border:3px solid var(--ink);padding:6px 10px;border-radius:0}
+button{cursor:pointer;box-shadow:3px 3px 0 var(--ink)}button:active{transform:translate(3px,3px);box-shadow:none}
+button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-within{outline:3px dashed var(--go);outline-offset:2px}
+.quest{display:block;width:100%;text-align:left;margin-bottom:10px;overflow-wrap:anywhere}
+.on{background:var(--go);color:var(--goink)}
+.row{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:0}
+.st{flex:none;display:inline-block;background:#fff;border:3px solid var(--ink);padding:4px;transform:rotate(-4deg)}
+.hero{display:flex;gap:14px;align-items:center;background:var(--hi)}
+.hero div{flex:1;min-width:0;overflow-wrap:anywhere}
+.bar{height:16px;border:3px solid var(--ink);background:var(--empty);margin-top:6px}.bar i{display:block;height:100%;background:var(--go)}
+.donut{width:128px;height:128px;flex:none;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center}
+.donut b{width:82px;height:82px;border-radius:50%;border:3px solid var(--ink);background:var(--panel);display:grid;place-items:center;font:14px "Press Start 2P",monospace}
+.chart{display:block;width:100%;height:auto;fill:var(--ink);font-size:13px}
+.map{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.map button{padding:6px 0;border-width:2px;box-shadow:none}.map .sel{outline:3px solid var(--ink);outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+.book{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.book button{padding:8px 2px;font-size:18px}
+label{cursor:pointer;text-align:center}
+details{margin-bottom:8px;overflow-wrap:anywhere}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;background:var(--panel);border-top:4px solid var(--ink);padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;font-size:9px;padding:10px 2px}nav .on{background:var(--hi);color:var(--ink)}
+body[data-world=grass]{color-scheme:light;--bg:#a9dcff;--panel:#fffaf0;--ink:#23204a;--go:#23803a;--goink:#fff;--empty:#e4ecd2;--hi:#ffd43b;--side:#8a6a3f}
+body[data-world=night]{color-scheme:dark;--bg:#141233;--panel:#2a2558;--ink:#f4f0ff;--go:#5fe3ff;--goink:#08222b;--empty:#403a7c;--hi:#6b47d6;--side:#07051a}
+body[data-world=candy]{color-scheme:light;--bg:#ffd3ea;--panel:#fff5fb;--ink:#4a1d55;--go:#b62e7c;--goink:#fff;--empty:#f6dcf0;--hi:#b9f0e4;--side:#c76ba0}
+body[data-world=snow]{color-scheme:light;--bg:#cfe6f5;--panel:#fbfdff;--ink:#1d2b4f;--go:#1f6f9f;--goink:#fff;--empty:#dceaf3;--hi:#bfe0ff;--side:#7f9cb8}
+body{background:var(--bg);color:var(--ink)}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+section,button,.bar i,nav{background-image:linear-gradient(#0000001c 1px,transparent 1px),linear-gradient(90deg,#0000001c 1px,transparent 1px)!important;background-size:4px 4px!important}
+section,button{border-width:2px;box-shadow:1px 1px 0 var(--side),2px 2px 0 var(--side),3px 3px 0 var(--side),4px 4px 0 var(--side),5px 5px 0 var(--side),inset 0 4px 0 #ffffff44}
+button:active{box-shadow:1px 1px 0 var(--side),inset 0 4px 0 #0003}
+.map button{box-shadow:1px 1px 0 var(--side),2px 2px 0 var(--side),3px 3px 0 var(--side),inset 0 4px 0 #ffffff55}
+.map small{text-align:center;font-size:17px}
+.map .now:not(.sel){outline:2px dashed var(--ink);outline-offset:3px}
+#note:not(:empty){background:var(--panel);border:2px solid var(--ink);padding:4px 8px}
+.rank{flex-wrap:nowrap;margin-bottom:6px;padding:2px 6px}.rank span:first-of-type{flex:1;min-width:0;overflow-wrap:anywhere}.me{background:var(--hi)}nav button{font-size:7px}
+body,input{font-family:'Pixelify Sans',monospace}body{font-size:18px}
+h1,h2{font-family:Bungee,cursive;font-weight:400}h1{font-size:24px;animation:float 3s ease-in-out infinite}h2{font-size:15px}
+button,nav button,summary{font-family:Fredoka,sans-serif;font-weight:600}nav button{font-size:12px}.donut b{font-family:Bungee}
+button{transition:transform .25s cubic-bezier(.3,2.5,.5,1)}button:active{transform:scale(.9)}
+#lang{display:flex;gap:10px;justify-content:center;margin-bottom:14px}#lang button{font-size:14px;padding:4px 12px}#lang .on{background:var(--hi)}
+.st{animation:wiggle 2.4s ease-in-out infinite}
+.enter section{animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards}.enter section:nth-of-type(2){animation-delay:.08s}.enter section:nth-of-type(3){animation-delay:.16s}.enter section:nth-of-type(n+4){animation-delay:.24s}
+.boing{animation:boing .5s}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#sky i{position:absolute;width:5px;height:5px;background:#fff;box-shadow:2px -2px 0 #fff8}
+#sky .cloud{left:0!important;width:18px;height:12px;box-shadow:18px 0 #fff,36px 0 #fff,12px -12px #fff,24px -12px #fff;animation:drift linear infinite}
+#sky .star{animation:twinkle ease-in-out infinite}#sky .flake{animation:fall linear infinite}
+#party{position:fixed;left:50%;top:45%;pointer-events:none;z-index:20}
+#party i{position:absolute;width:9px;height:9px;box-shadow:2px -2px 0 #0004;animation:burst 1.5s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-4px)}}
+@keyframes pop{from{transform:translateY(26px) scale(.9);opacity:0}}
+@keyframes boing{30%{transform:scale(1.07,.82)}60%{transform:scale(.95,1.12)}}
+@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(100vw)}}
+@keyframes twinkle{50%{opacity:.1}}
+@keyframes fall{from{transform:translateY(-70vh)}to{transform:translateY(70vh)}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#party{display:none}}
+</style>
+<script>
+// ADD BUYERS HERE, one line each, between the { }. Make a line at yourlink/#make
+const ACCOUNTS = {
+
+};
+// Optional: paste your Firebase Realtime Database URL here to rank all buyers together
+const BOARD_URL = '';
+</script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="sky" aria-hidden="true"></div>
+<main>
+<h1>Habit Quest</h1>
+<div id="lang"><button data-l="en">English</button><button data-l="id">Indonesia</button></div>
+<div id="body">Loading your save…</div>
+<p id="note" role="status"></p>
+</main>
+<script>
+const KEY='habit-quest',$=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const daysIn=m=>new Date(+m.slice(0,4),+m.slice(5),0).getDate();
+const monthName=m=>new Date(+m.slice(0,4),m.slice(5)-1,1).toLocaleDateString(lang==='id'?'id-ID':'en-US',{month:'long',year:'numeric'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const starter=()=>({month:today().slice(0,7),start:today(),checks:{},trophies:[],
+  habits:['Drink water','Exercise','Read 10 minutes','Study','Sleep early'].map((name,id)=>({id,name:tr(name)}))});
+
+const COL={k:'#221d4a',o:'#ff9f43',w:'#fff',p:'#ff6b9a',y:'#ffd43b',g:'#4cbf5b',r:'#ff5a4e'};
+// name: [XP needed, 8x8 pixels]
+const ART={
+  cat:[0,'k......k|kk....kk|kokkkkok|kooooook|kokookok|kooppook|.kooook.|..kkkk..'],
+  frog:[0,'.kk..kk.|kwkkkkwk|kkggggkk|kggggggk|kpggggpk|kgkkkkgk|.kggggk.|..kkkk..'],
+  heart:[5,'........|.kk..kk.|kppkkppk|kpwppppk|kppppppk|.kppppk.|..kppk..|...kk...'],
+  star:[15,'...kk...|..kyyk..|kkkyykkk|kyyyyyyk|.kyyyyk.|.kyyyyk.|kyykkyyk|kkk..kkk'],
+  flame:[30,'...k....|..krk...|..krrk..|.krrrrk.|krryyrrk|krywwyrk|.kyyyyk.|..kkkk..'],
+  crown:[60,'........|k..kk..k|kkkyykkk|kyyyyyyk|kyryyryk|kyyyyyyk|kkkkkkkk|........']
+};
+// One voxel: front, top and side faces. Draw bottom to top, left to right.
+function cube(g,x,y,s,c){
+  const d=s*.4,face=(p,shade)=>{g.beginPath();p.forEach(([a,b])=>g.lineTo(x+a,y+b));g.fillStyle=c;g.fill();if(shade){g.fillStyle=shade;g.fill()}};
+  face([[0,0],[d,-d],[s+d,-d],[s,0]],'#fff6');
+  face([[s,0],[s+d,-d],[s+d,s-d],[s,s]],'#0005');
+  face([[0,0],[s,0],[s,s],[0,s]]);
+}
+const drawn={};
+function art(n,size=48){
+  if(!drawn[n]){
+    const cv=document.createElement('canvas');cv.width=cv.height=104;
+    const g=cv.getContext('2d'),rows=ART[n][1].split('|');
+    for(let y=15;y>=0;y--)for(let x=0;x<16;x++){const c=rows[y>>1][x>>1];if(c!=='.')cube(g,x*6+1,y*6+4,6,COL[c])}
+    drawn[n]=cv.toDataURL();
+  }
+  return `<img class="st" src="${drawn[n]}" width="${size}" height="${size}" alt="">`;
+}
+const WORLDS={grass:'Grass sky',night:'Night city',candy:'Candy pastel',snow:'Snow winter'};
+// ground top, ground below, decoration, sky bits
+const SCENE={grass:['#6fcf53','#9b6a3c','#2f8f3f','#ffffff'],night:['#453d8a','#312c66','#ffd43b','#ffffff'],candy:['#ff9ed0','#c98bea','#5fd8bc','#ffffff'],snow:['#ffffff','#a9c4de','#2f6f5f','#ffffff']};
+function scene(){
+  const cv=$('scene'),w=cv.width=innerWidth,h=cv.height=innerHeight,g=cv.getContext('2d'),s=6;
+  const world=document.body.dataset.world,[top,low,deco,sky]=SCENE[world],night=world==='night';
+  const rnd=i=>Math.abs(Math.sin(i*12.9)*43758.5)%1,put=(i,j,c)=>cube(g,i*s,h-(j+1)*s,s,c);
+  const high=i=>night?(i%8===7?14:22+Math.floor(rnd(Math.floor(i/8))*24)):20+Math.round(4*Math.sin(i/7)+2*Math.sin(i/3));
+  for(let i=0;i*s<w;i++)for(let j=0,n=high(i);j<n;j++)
+    put(i,j,night?(j%3===1&&i%2&&i%8<6&&rnd(i*31+j)>.5?deco:Math.floor(i/8)%2?top:low):j>=n-3?top:low);
+  if(!night)for(let i=5;i*s<w;i+=13){
+    const n=high(i);
+    for(let j=0;j<4;j++)put(i,n+j,'#7a4b25');
+    (world==='snow'?[7,7,5,5,3,3,1]:[3,5,7,7,5,3]).forEach((len,r)=>{for(let k=0;k<len;k++)put(i-(len-1)/2+k,n+4+r,deco)});
+  }
+}
+addEventListener('resize',()=>{if(document.body.dataset.world)scene()});
+const ticks=c=>Object.values(c).reduce((n,a)=>n+a.length,0);
+const xpAll=()=>ticks(S.checks)+S.trophies.reduce((n,t)=>n+ticks(t.checks),0);
+
+function score(s){
+  const from=Math.min(+s.start.slice(8),...Object.keys(s.checks).map(d=>+d.slice(8)));
+  let done=0;
+  for(const d in s.checks)done+=s.checks[d].filter(id=>s.habits.some(h=>h.id===id)).length;
+  const total=(daysIn(s.month)-from+1)*s.habits.length;
+  return{done,total,pct:total?Math.round(done/total*100):0};
+}
+// A new month turns the old one into an achievement and starts fresh.
+function roll(s,now){
+  const m=now.slice(0,7);
+  if(s.month>=m)return s;
+  if(Object.values(s.checks).some(a=>a.length))
+    s.trophies.unshift({month:s.month,...score(s),habits:s.habits.map(h=>({...h})),checks:s.checks});
+  Object.assign(s,{month:m,start:m+'-01',checks:{}});
+  return s;
+}
+console.assert(roll({month:'2026-01',start:'2026-01-31',habits:[{id:1}],checks:{'2026-01-31':[1]},trophies:[]},'2026-02-01').trophies[0].pct===100,'rollover check failed');
+
+const ID={'Make an account':'Buat akun','Log in':'Masuk','Username':'Nama pengguna','Password':'Kata sandi','Account line':'Baris akun','Make line':'Buat baris','Username: 3 to 16 letters or numbers. Password: at least 8 characters.':'Nama: 3–16 huruf atau angka. Kata sandi: minimal 8 karakter.','Copy this line into ACCOUNTS.':'Salin baris ini ke ACCOUNTS.','Copied. Paste it into ACCOUNTS.':'Tersalin. Tempel ke ACCOUNTS.','Checking…':'Memeriksa…','Wrong username or password.':'Nama pengguna atau kata sandi salah.','Use 3 to 16 letters, numbers, _ . or -':'Pakai 3–16 huruf, angka, _ . atau -','That username is taken.':'Nama pengguna sudah dipakai.','Username changed.':'Nama pengguna diganti.','Use at least 8 characters.':'Minimal 8 karakter.','Current password is wrong.':'Kata sandi lama salah.','Password changed.':'Kata sandi diganti.','Saved on this phone':'Tersimpan di HP ini','This browser blocks saving.':'Browser ini memblokir penyimpanan.','Could not reach the leaderboard.':'Papan peringkat tidak bisa dihubungi.',
+'Today’s quests':'Misi hari ini','Perfect day!':'Hari sempurna!','Add':'Tambah','New habit':'Kebiasaan baru','Habit name':'Nama kebiasaan','Edit habits':'Ubah kebiasaan','Done editing':'Selesai','No quests yet. Tap Edit habits to add one.':'Belum ada misi. Ketuk Ubah kebiasaan.','Month progress':'Progres bulan','Daily progress':'Progres harian','Achievements':'Pencapaian','Finish this month to earn your first trophy.':'Selesaikan bulan ini untuk piala pertamamu.',
+'My name':'Namaku','Show name':'Tampilkan','Anonymous':'Anonim','Pick one to join the ranking.':'Pilih satu untuk ikut peringkat.','Most trophies':'Piala terbanyak','Most XP':'XP terbanyak','Highest level':'Level tertinggi','Ranking all players.':'Peringkat semua pemain.','Ranking players on this phone.':'Peringkat pemain di HP ini.','Sticker book':'Buku stiker','Tick quests to unlock. Tap a sticker to use it.':'Centang misi untuk membuka. Ketuk stiker untuk memakai.',cat:'kucing',frog:'katak',heart:'hati',star:'bintang',flame:'api',crown:'mahkota',
+'World':'Dunia','Grass sky':'Langit rumput','Night city':'Kota malam','Candy pastel':'Permen pastel','Snow winter':'Musim salju','Account':'Akun','Save name':'Simpan','Current password':'Kata sandi lama','New password':'Kata sandi baru','Change':'Ganti','Log out':'Keluar','Reset what? This can’t be undone.':'Reset apa? Tidak bisa dibatalkan.','This month':'Bulan ini','Everything':'Semua','Cancel':'Batal','Quests':'Misi','Stats':'Statistik','Ranks':'Peringkat','Stickers':'Stiker',Sun:'Min',Mon:'Sen',Tue:'Sel',Wed:'Rab',Thu:'Kam',Fri:'Jum',Sat:'Sab',
+'Drink water':'Minum air','Exercise':'Olahraga','Read 10 minutes':'Baca 10 menit','Study':'Belajar','Sleep early':'Tidur lebih awal','Try Make line':'Coba buat baris','Back to log in':'Kembali ke masuk','Test logins: test or test2, password test12345':'Akun tes: test atau test2, kata sandi test12345'};
+const RULES=[[/^Quests for day (\d+)$/,'Misi tanggal $1'],[/^Day (\d+): (\d+)% done$/,'Tanggal $1: $2% selesai'],[/^(\d+ \/ \d+) quests$/,'$1 misi'],[/: (\d+) days$/,': $1 hari'],[/^🥇 Gold:/,'🥇 Emas:'],[/^🥈 Silver:/,'🥈 Perak:'],[/^🥉 Bronze:/,'🥉 Perunggu:'],[/^Hi, /,'Halo, '],[/^Delete /,'Hapus '],[/^New sticker unlocked: (\w+)!$/,(m,n)=>'Stiker baru: '+(ID[n]||n)+'!']];
+let lang;try{lang=localStorage.getItem('hq-lang')}catch(e){}
+lang=lang||(/^(id|in)\b/i.test(navigator.language)?'id':'en');
+function tr(s){return lang!=='id'?s:ID[s]||RULES.reduce((o,[re,to])=>o.replace(re,to),s)}
+function translate(){
+  const walk=document.createTreeWalker($('body'),NodeFilter.SHOW_TEXT);
+  for(let n;n=walk.nextNode();){
+    const s=n.nodeValue.trim();if(!s||lang!=='id')continue;
+    // Player names on the leaderboard are never translated.
+    const player=n.parentElement.matches('.rank span:first-of-type');
+    n.nodeValue=n.nodeValue.replace(s,()=>player?s.replace(' (you)',' (kamu)').replace(/^Anonymous/,'Anonim'):tr(s));
+  }
+  for(const e of $('body').querySelectorAll('[placeholder],[aria-label]'))for(const a of ['placeholder','aria-label'])if(e.hasAttribute(a))e.setAttribute(a,tr(e.getAttribute(a)));
+}
+function showLang(){document.documentElement.lang=lang;for(const b of $('lang').children){b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)}}
+$('lang').addEventListener('click',e=>{
+  const l=e.target.dataset.l;if(!l)return;
+  lang=l;try{localStorage.setItem('hq-lang',l)}catch(x){}
+  note('');showLang();render();
+});
+// Moving clouds, stars or snow for the chosen world.
+function weather(world){
+  const kind=world==='night'?'star':world==='snow'?'flake':'cloud',cloud=kind==='cloud',r=Math.random;
+  $('sky').innerHTML=Array.from({length:cloud?5:40},()=>`<i class="${kind}" style="left:${r()*100}%;top:${r()*(cloud?45:60)+3}%;animation-delay:-${r()*40}s;animation-duration:${cloud?35+r()*30:kind==='star'?1.5+r()*2:7+r()*8}s"></i>`).join('');
+}
+function party(){
+  const box=document.createElement('div');box.id='party';box.setAttribute('aria-hidden','true');
+  box.innerHTML=Array.from({length:70},()=>`<i style="--x:${Math.random()*110-55}vw;--y:${Math.random()*90-55}vh;background:${Object.values(COL)[1+Math.random()*6|0]}"></i>`).join('');
+  document.body.append(box);setTimeout(()=>box.remove(),1600);
+}
+let shown,boing;
+function render(){
+  draw();translate();
+  const view=S?tab:'auth';
+  $('body').className=view!==shown?'enter':'';shown=view;
+  if(boing!=null){document.querySelector(`.quest[data-id="${boing}"]`)?.classList.add('boing');boing=null}
+}
+showLang();
+let S,id,sel,tab='quests',editing=false,asking=false,flash='';
+const note=t=>$('note').textContent=tr(t);
+const say=t=>{const m=$('msg');if(m)m.textContent=tr(t)};
+const low=t=>t.toLowerCase();
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+function write(changes){
+  const all=read();all[id]={...all[id],...changes};
+  try{localStorage.setItem(KEY,JSON.stringify(all));note('Saved on this phone')}catch(e){note('This browser blocks saving.')}
+}
+const save=()=>write({name:S.name,data:S});
+// Slow hash, so passwords in this public file are harder to guess.
+async function hash(pass,salt){
+  const enc=t=>new TextEncoder().encode(t);
+  const key=await crypto.subtle.importKey('raw',enc(pass),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc(salt),iterations:200000},key,256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+const newSalt=()=>Math.random().toString(36).slice(2);
+const valid=n=>/^[A-Za-z0-9_.-]{3,16}$/.test(n);
+const findId=name=>{const all=read();return Object.keys(ACCOUNTS).find(k=>low(all[k]?.name||k)===low(name))};
+// A password changed on this phone wins, until you replace that buyer's line.
+async function matches(k,pass){
+  const r=read()[k]||{},[salt,h]=r.hash&&r.base===ACCOUNTS[k]?[r.salt,r.hash]:ACCOUNTS[k].split(':');
+  return await hash(pass,salt)===h;
+}
+
+async function auth(a){
+  if(a==='logout'){S=null;online=null;editing=asking=false;tab='quests';note('');return render()}
+  const name=$('name').value.trim(),pass=$('pass').value;
+  if(a==='make'){
+    if(!valid(name)||pass.length<8)return say('Username: 3 to 16 letters or numbers. Password: at least 8 characters.');
+    const salt=newSalt(),line=`"${name}": "${salt}:${await hash(pass,salt)}",`;
+    $('line').value=line;$('line').select();say('Copy this line into ACCOUNTS.');
+    navigator.clipboard?.writeText(line).then(()=>say('Copied. Paste it into ACCOUNTS.'),()=>{});
+    return;
+  }
+  if(a==='login'){
+    say('Checking…');
+    const k=findId(name);
+    if(!k||!await matches(k,pass))return say('Wrong username or password.');
+    id=k;const r=read()[k]||{};
+    S=r.data||starter();S.name=r.name||k;sel=null;return render();
+  }
+  if(a==='rename'){
+    if(!valid(name))return say('Use 3 to 16 letters, numbers, _ . or -');
+    const other=findId(name);
+    if(other&&other!==id)return say('That username is taken.');
+    S.name=name;save();render();return say('Username changed.');
+  }
+  if(pass.length<8)return say('Use at least 8 characters.');
+  if(!await matches(id,$('old').value))return say('Current password is wrong.');
+  const salt=newSalt();
+  write({salt,hash:await hash(pass,salt),base:ACCOUNTS[id]});
+  $('old').value=$('pass').value='';say('Password changed.');
+}
+
+let online=null;
+const stats=s=>{const xp=ticks(s.checks)+s.trophies.reduce((n,t)=>n+ticks(t.checks),0);return{xp,level:Math.floor(xp/20)+1,trophies:s.trophies.length}};
+function localRows(){
+  const all=read();all[id]={...all[id],name:S.name,data:S};
+  return Object.keys(ACCOUNTS).filter(k=>all[k]?.data).map(k=>({me:k===id,name:all[k].data.anon?'Anonymous':all[k].name||k,...stats(all[k].data)}));
+}
+// A random key, so the database never sees anyone's login name.
+function boardKey(){
+  let k=read()[id]?.key;
+  if(!k){k=newSalt()+newSalt();write({key:k})}
+  return k;
+}
+async function loadBoard(){
+  try{
+    const base=BOARD_URL.replace(/\/+$/,'')+'/board',key=boardKey();
+    const ok=r=>{if(!r.ok)throw 0;return r.json()};
+    // Nothing is uploaded until the player picks Show name or Anonymous.
+    if(S.anon!==undefined)await fetch(`${base}/${key}.json`,{method:'PUT',body:JSON.stringify({name:S.anon?'Anonymous':S.name,...stats(S)})}).then(ok);
+    const data=await fetch(base+'.json').then(ok);
+    // Anyone can write to the database, so force every value to a safe type.
+    online=Object.entries(data||{}).map(([k,v])=>({me:k===key,name:String(v.name),xp:+v.xp||0,level:+v.level||0,trophies:+v.trophies||0}));
+    if(S&&tab==='ranks')render();
+  }catch(e){note('Could not reach the leaderboard.')}
+}
+
+function draw(){
+  const world=WORLDS[S&&S.world]?S.world:matchMedia('(prefers-color-scheme:dark)').matches?'night':'grass';
+  if(document.body.dataset.world!==world){document.body.dataset.world=world;scene();weather(world)}
+  if(!S){
+    const mk=location.hash==='#make';
+    $('body').innerHTML=`<section><h2>${mk?'Make an account':'Log in'}</h2><div class="row"><input id="name" placeholder="Username" aria-label="Username" autocapitalize="none" autocomplete="username"></div><div class="row"><input id="pass" type="password" placeholder="Password" aria-label="Password" autocomplete="${mk?'new-password':'current-password'}"></div><p id="msg" role="alert"></p>${mk?'<div class="row"><input id="line" readonly aria-label="Account line"></div>':''}<button data-a="${mk?'make':'login'}">${mk?'Make line':'Log in'}</button></section>`;
+    return;
+  }
+  const now=today();roll(S,now);
+  if(!sel||sel.slice(0,7)!==S.month||sel>now)sel=now;
+  const r=score(S),ticked=S.checks[sel]||[],xp=xpAll(),av=ART[S.avatar]?S.avatar:'cat';
+  const count=d=>(S.checks[d]||[]).filter(id=>S.habits.some(h=>h.id===id)).length;
+  const last=daysIn(S.month),day=+sel.slice(8),X=i=>34+(i-1)*276/(last-1),Y=p=>120-p*1.1;
+  let map=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')+'<i></i>'.repeat(new Date(+S.month.slice(0,4),S.month.slice(5)-1,1).getDay()),line='',prev=[34,120],selPct=0;
+  for(let i=1;i<=last;i++){
+    const d=S.month+'-'+pad(i),p=S.habits.length?Math.round(count(d)/S.habits.length*100):0;
+    if(d===sel)selPct=p;
+    if(d<=now){
+      const x=X(i),y=Y(p),mid=(prev[0]+x)/2;
+      line+=line?`C${mid} ${prev[1]} ${mid} ${y} ${x} ${y}`:`M${x} ${y}`;
+      prev=[x,y];
+    }
+    map+=`<button data-a="day" data-d="${d}" class="${d===sel?'sel':''} ${d===now?'now':''}" ${d>now?'disabled':''} style="background:color-mix(in srgb,var(--go) ${p}%,var(--empty));${p>=50?'color:var(--goink)':''}" aria-label="Day ${i}, ${p}% done">${p===100?'★':i}</button>`;
+  }
+  let view;
+  if(tab==='quests'){
+    const quests=editing
+      ?S.habits.map(h=>`<div class="row"><input data-id="${h.id}" value="${esc(h.name)}" maxlength="40" aria-label="Habit name"><button data-a="del" data-id="${h.id}" aria-label="Delete ${esc(h.name)}">✕</button></div>`).join('')
+        +'<div class="row"><input id="new" maxlength="40" placeholder="New habit" aria-label="New habit"><button data-a="add">Add</button></div>'
+      :S.habits.map(h=>{const on=ticked.includes(h.id);return`<button class="quest ${on?'on':''}" data-a="tick" data-id="${h.id}" aria-pressed="${on}">${on?'[✔]':'[ ]'} ${esc(h.name)}</button>`}).join('')||'<p>No quests yet. Tap Edit habits to add one.</p>';
+    view=`<section><h2>${sel===now?'Today’s quests':'Quests for day '+day}</h2>${selPct===100?`<div class="row">${art('star',32)} Perfect day!</div>`:''}${quests}<button data-a="edit">${editing?'Done editing':'Edit habits'}</button></section>
+    <section><h2>${monthName(S.month)}</h2><div class="map">${map}</div></section>`;
+  }else if(tab==='stats'){
+    const chart=`<svg class="chart" viewBox="0 0 320 140" role="img" aria-label="Daily progress. Day ${day}: ${selPct}%">`
+      +[0,50,100].map(p=>`<line x1="34" x2="310" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--empty)" stroke-width="2"/><text x="30" y="${Y(p)+4}" text-anchor="end">${p}%</text>`).join('')
+      +`<path d="${line}L${prev[0]} 120L34 120Z" fill="var(--go)" opacity=".3"/><path d="${line}" fill="none" stroke="var(--go)" stroke-width="3"/>`
+      +`<rect x="${X(day)-4}" y="${Y(selPct)-4}" width="8" height="8" fill="var(--go)" stroke="var(--ink)" stroke-width="2"/>`
+      +[1,8,15,22,last].map(i=>`<text x="${X(i)}" y="137" text-anchor="middle">${i}</text>`).join('')+'</svg>';
+    const trophies=S.trophies.map(t=>`<details><summary>${t.pct>=80?'🥇 Gold':t.pct>=50?'🥈 Silver':'🥉 Bronze'}: ${monthName(t.month)}, ${t.pct}%</summary>`
+      +t.habits.map(h=>`<div>${esc(h.name)}: ${Object.values(t.checks).filter(a=>a.includes(h.id)).length} days</div>`).join('')+'</details>').join('');
+    view=`<section><h2>${monthName(S.month)}</h2><div class="row"><div class="donut" style="background:conic-gradient(var(--go) ${r.pct}%,var(--empty) 0)" role="img" aria-label="Month progress ${r.pct}%"><b>${r.pct}%</b></div><div>Month progress<br>${r.done} / ${r.total} quests</div></div></section>
+    <section><h2>Daily progress</h2>${chart}<div>Day ${day}: ${selPct}% done</div></section>
+    <section><h2>Achievements</h2>${trophies||'Finish this month to earn your first trophy.'}</section>`;
+  }else if(tab==='ranks'){
+    const rows=online||localRows();
+    const choice=`<section><h2>My name</h2><div class="row">${[[false,'Show name'],[true,'Anonymous']].map(([v,l])=>`<button data-a="privacy" data-n="${v}" class="${S.anon===v?'on':''}" aria-pressed="${S.anon===v}">${l}</button>`).join('')}</div>${S.anon===undefined&&BOARD_URL?'<div>Pick one to join the ranking.</div>':''}</section>`;
+    view=choice+[['Most trophies',p=>p.trophies,p=>p.trophies+' 🏆'],['Most XP',p=>p.xp,p=>p.xp+' XP'],['Highest level',p=>p.level,p=>'Lv '+p.level]].map(([title,val,show])=>
+      `<section><h2>${title}</h2>${[...rows].sort((a,b)=>val(b)-val(a)||b.xp-a.xp).slice(0,10).map((p,i)=>`<div class="row rank ${p.me?'me':''}"><b>${['🥇','🥈','🥉'][i]||i+1}</b><span>${esc(p.name)}${p.me?' (you)':''}</span><span>${show(p)}</span></div>`).join('')}</section>`).join('')
+      +`<section>${online?'Ranking all players.':'Ranking players on this phone.'}</section>`;
+  }else if(tab==='stickers'){
+    view=`<section><h2>Sticker book</h2><p>Tick quests to unlock. Tap a sticker to use it.</p><div class="book">${Object.entries(ART).map(([n,[need]])=>`<button data-a="wear" data-n="${n}" class="${n===av?'on':''}" ${xp<need?'disabled':''}>${art(n)}<br>${xp<need?need+' XP':n}</button>`).join('')}</div></section>`;
+  }else{
+    view=`<section><h2>World</h2><div class="row">${Object.entries(WORLDS).map(([k,v])=>`<button data-a="world" data-n="${k}" class="${k===world?'on':''}" aria-pressed="${k===world}">${v}</button>`).join('')}</div></section><section><h2>Account</h2><div class="row"><input id="name" value="${esc(S.name)}" maxlength="16" aria-label="Username"><button data-a="rename">Save name</button></div><div class="row"><input id="old" type="password" placeholder="Current password" aria-label="Current password"></div><div class="row"><input id="pass" type="password" placeholder="New password" aria-label="New password"><button data-a="repass">Change</button></div><p id="msg" role="alert"></p><button data-a="logout">Log out</button></section>
+    <section>${asking?'<p>Reset what? This can’t be undone.</p><div class="row"><button data-a="month">This month</button><button data-a="all">Everything</button><button data-a="cancel">Cancel</button></div>':'<button data-a="ask">Reset</button>'}</section>`;
+  }
+  $('body').innerHTML=`<section class="hero">${art(av,64)}<div>Hi, ${esc(S.name)}!<br>Level ${Math.floor(xp/20)+1} · ${xp} XP<div class="bar"><i style="width:${xp%20*5}%"></i></div></div></section>
+  ${flash?`<section role="status">${flash}</section>`:''}${view}
+  <nav>${['quests','stats','ranks','stickers','account'].map(t=>`<button data-a="tab" data-n="${t}" class="${t===tab?'on':''}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</nav>`;
+}
+
+$('body').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const a=b.dataset.a,id=+b.dataset.id,n=b.dataset.n;
+  flash='';
+  if(['login','make','rename','repass','logout'].includes(a))return auth(a);
+  roll(S,today());
+  if(a==='tick'){
+    const before=xpAll(),c=S.checks[sel]||[];
+    S.checks[sel]=c.includes(id)?c.filter(x=>x!==id):[...c,id];
+    boing=id;if(!c.includes(id)&&S.habits.every(h=>S.checks[sel].includes(h.id)))party();
+    const got=Object.keys(ART).find(k=>ART[k][0]>before&&ART[k][0]<=xpAll());
+    if(got)flash='New sticker unlocked: '+got+'!';
+  }
+  else if(a==='add'){const name=$('new').value.trim();if(!name)return;S.habits.push({id:Date.now(),name})}
+  else if(a==='del')S.habits=S.habits.filter(h=>h.id!==id);
+  else if(a==='month')Object.assign(S,{checks:{},start:today()});
+  else if(a==='all')Object.assign(S,starter());
+  else if(a==='edit')editing=!editing;
+  else if(a==='day')sel=b.dataset.d;
+  else if(a==='wear')S.avatar=n;
+  else if(a==='world')S.world=n;
+  else if(a==='privacy')S.anon=n==='true';
+  else if(a==='tab'){tab=n;editing=false;scrollTo(0,0);if(n==='ranks'&&BOARD_URL)loadBoard()}
+  asking=a==='ask';
+  if(['tick','add','del','month','all','wear','world','privacy'].includes(a))save();
+  render();
+  if(a==='privacy'&&BOARD_URL)loadBoard();
+});
+$('body').addEventListener('change',e=>{
+  const v=e.target.value.trim();if(!v||!S)return;
+  const h=S.habits.find(h=>h.id===+e.target.dataset.id);
+  if(e.target.dataset.id&&h){h.name=v;save()}
+});
+$('body').addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  const a=e.target.id==='new'?'add':e.target.id==='pass'&&!S?(location.hash==='#make'?'make':'login'):'';
+  if(a)document.querySelector(`[data-a="${a}"]`).click();
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!editing&&S&&tab!=='account')render()});
+
+addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
