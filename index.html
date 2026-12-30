@@ -172,7 +172,7 @@ function roll(s,now){
 }
 console.assert(roll({month:'2026-01',start:'2026-01-31',habits:[{id:1}],checks:{'2026-01-31':[1]},trophies:[]},'2026-02-01').trophies[0].pct===100,'rollover check failed');
 
-const ID={'Create account':'Buat akun','Purchase code':'Kode beli','I have a code':'Punya kode beli','Firebase is not set up yet.':'Firebase belum diatur.','That code is wrong or already used.':'Kode salah atau sudah dipakai.','Use 3 to 16 letters, numbers, _ or -':'Pakai 3–16 huruf, angka, _ atau -','Saving…':'Menyimpan…','Saved':'Tersimpan','Not saved. Check your connection.':'Belum tersimpan. Cek internet.','Check your connection.':'Cek internet.','Something went wrong. Try again.':'Ada masalah. Coba lagi.','Make an account':'Buat akun','Log in':'Masuk','Username':'Nama pengguna','Password':'Kata sandi','Account line':'Baris akun','Make line':'Buat baris','Username: 3 to 16 letters or numbers. Password: at least 8 characters.':'Nama: 3–16 huruf atau angka. Kata sandi: minimal 8 karakter.','Copy this line into ACCOUNTS.':'Salin baris ini ke ACCOUNTS.','Copied. Paste it into ACCOUNTS.':'Tersalin. Tempel ke ACCOUNTS.','Checking…':'Memeriksa…','Wrong username or password.':'Nama pengguna atau kata sandi salah.','Use 3 to 16 letters, numbers, _ . or -':'Pakai 3–16 huruf, angka, _ . atau -','That username is taken.':'Nama pengguna sudah dipakai.','Username changed.':'Nama pengguna diganti.','Use at least 8 characters.':'Minimal 8 karakter.','Current password is wrong.':'Kata sandi lama salah.','Password changed.':'Kata sandi diganti.','Saved on this phone':'Tersimpan di HP ini','This browser blocks saving.':'Browser ini memblokir penyimpanan.','Could not reach the leaderboard.':'Papan peringkat tidak bisa dihubungi.',
+const ID={'Purchase keys':'Kode beli','Copy':'Salin','Copied ✓':'Tersalin ✓','Could not make keys. Check the rules.':'Tidak bisa membuat kode. Cek rules.','Create account':'Buat akun','Purchase code':'Kode beli','I have a code':'Punya kode beli','Firebase is not set up yet.':'Firebase belum diatur.','That code is wrong or already used.':'Kode salah atau sudah dipakai.','Use 3 to 16 letters, numbers, _ or -':'Pakai 3–16 huruf, angka, _ atau -','Saving…':'Menyimpan…','Saved':'Tersimpan','Not saved. Check your connection.':'Belum tersimpan. Cek internet.','Check your connection.':'Cek internet.','Something went wrong. Try again.':'Ada masalah. Coba lagi.','Make an account':'Buat akun','Log in':'Masuk','Username':'Nama pengguna','Password':'Kata sandi','Account line':'Baris akun','Make line':'Buat baris','Username: 3 to 16 letters or numbers. Password: at least 8 characters.':'Nama: 3–16 huruf atau angka. Kata sandi: minimal 8 karakter.','Copy this line into ACCOUNTS.':'Salin baris ini ke ACCOUNTS.','Copied. Paste it into ACCOUNTS.':'Tersalin. Tempel ke ACCOUNTS.','Checking…':'Memeriksa…','Wrong username or password.':'Nama pengguna atau kata sandi salah.','Use 3 to 16 letters, numbers, _ . or -':'Pakai 3–16 huruf, angka, _ . atau -','That username is taken.':'Nama pengguna sudah dipakai.','Username changed.':'Nama pengguna diganti.','Use at least 8 characters.':'Minimal 8 karakter.','Current password is wrong.':'Kata sandi lama salah.','Password changed.':'Kata sandi diganti.','Saved on this phone':'Tersimpan di HP ini','This browser blocks saving.':'Browser ini memblokir penyimpanan.','Could not reach the leaderboard.':'Papan peringkat tidak bisa dihubungi.',
 'Today’s quests':'Misi hari ini','Perfect day!':'Hari sempurna!','Add':'Tambah','New habit':'Kebiasaan baru','Habit name':'Nama kebiasaan','Edit habits':'Ubah kebiasaan','Done editing':'Selesai','No quests yet. Tap Edit habits to add one.':'Belum ada misi. Ketuk Ubah kebiasaan.','Month progress':'Progres bulan','Daily progress':'Progres harian','Achievements':'Pencapaian','Finish this month to earn your first trophy.':'Selesaikan bulan ini untuk piala pertamamu.',
 'My name':'Namaku','Show name':'Tampilkan','Anonymous':'Anonim','Pick one to join the ranking.':'Pilih satu untuk ikut peringkat.','Most trophies':'Piala terbanyak','Most XP':'XP terbanyak','Highest level':'Level tertinggi','Ranking all players.':'Peringkat semua pemain.','Ranking players on this phone.':'Peringkat pemain di HP ini.','Sticker book':'Buku stiker','Tick quests to unlock. Tap a sticker to use it.':'Centang misi untuk membuka. Ketuk stiker untuk memakai.',cat:'kucing',frog:'katak',heart:'hati',star:'bintang',flame:'api',crown:'mahkota',
 'World':'Dunia','Grass sky':'Langit rumput','Night city':'Kota malam','Candy pastel':'Permen pastel','Snow winter':'Musim salju','Account':'Akun','Save name':'Simpan','Current password':'Kata sandi lama','New password':'Kata sandi baru','Change':'Ganti','Log out':'Keluar','Reset what? This can’t be undone.':'Reset apa? Tidak bisa dibatalkan.','This month':'Bulan ini','Everything':'Semua','Cancel':'Batal','Quests':'Misi','Stats':'Statistik','Ranks':'Peringkat','Stickers':'Stiker',Sun:'Min',Mon:'Sen',Tue:'Sel',Wed:'Rab',Thu:'Kam',Fri:'Jum',Sat:'Sab',
@@ -230,9 +230,24 @@ function save(){
   // Players appear on the ranking only after they pick Show name or Anonymous.
   if(S.anon!==undefined)db.ref('board/'+code).set({name:S.anon?'Anonymous':S.name,...stats(S)}).catch(fail);
 }
+let keys=null; // unused purchase keys, only filled for the owner
+const newCode=()=>'HQ-'+Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[n%31]).join('');
+// The owner's app keeps 5 unused keys ready: when one is used, a new one is made.
+async function watchKeys(uid){
+  const admin=await db.ref('admins/'+uid).get();
+  if(String(admin.val())!=='true'||fb.currentUser?.uid!==uid)return;
+  let failed=false;
+  db.ref('codes').on('value',snap=>{
+    keys=Object.entries(snap.val()||{}).filter(([,v])=>String(v)==='true').map(([k])=>k);
+    const need=5-keys.length;
+    // One update for the whole batch, so the listener can't add extras in between.
+    if(need>0&&!failed)db.ref('codes').update(Object.fromEntries(Array.from({length:need},()=>[newCode(),true]))).catch(()=>{failed=true;note('Could not make keys. Check the rules.')});
+    else if(S&&tab==='account')render();
+  });
+}
 function stop(redraw=true){
-  if(ref){ref.off();db.ref('board').off()}
-  ref=null;S=null;board={};
+  if(ref){ref.off();db.ref('board').off();db.ref('codes').off()}
+  ref=null;S=null;board={};keys=null;
   if(redraw){editing=asking=false;tab='quests';render()}
 }
 // Live: a change on another phone shows up here too.
@@ -246,6 +261,7 @@ function start(user){
     if(!S||v.data!==JSON.stringify(S)){S=JSON.parse(v.data);render()}
   },()=>say('Check your connection.'));
   db.ref('board').on('value',snap=>{board=snap.val()||{};if(S&&tab==='ranks')render()});
+  watchKeys(user.uid).catch(()=>{});
 }
 async function account(a){
   if(a==='switch'){making=!making;return render()}
@@ -354,7 +370,7 @@ function draw(){
   }else if(tab==='stickers'){
     view=`<section><h2>Sticker book</h2><p>Tick quests to unlock. Tap a sticker to use it.</p><div class="book">${Object.entries(ART).map(([n,[need]])=>`<button data-a="wear" data-n="${n}" class="${n===av?'on':''}" ${xp<need?'disabled':''}>${art(n)}<br>${xp<need?need+' XP':n}</button>`).join('')}</div></section>`;
   }else{
-    view=`<section><h2>World</h2><div class="row">${Object.entries(WORLDS).map(([k,v])=>`<button data-a="world" data-n="${k}" class="${k===world?'on':''}" aria-pressed="${k===world}">${v}</button>`).join('')}</div></section><section><h2>Account</h2><div class="row"><input id="name" value="${esc(S.name)}" maxlength="16" aria-label="Username"><button data-a="rename">Save name</button></div><div class="row"><input id="old" type="password" placeholder="Current password" aria-label="Current password"></div><div class="row"><input id="pass" type="password" placeholder="New password" aria-label="New password"><button data-a="repass">Change</button></div><p id="msg" role="alert"></p><button data-a="logout">Log out</button></section>
+    view=(keys?`<section><h2>Purchase keys</h2>${keys.map(k=>`<div class="row"><span style="flex:1">${esc(k)}</span><button data-a="copy" data-n="${esc(k)}">${S.copied?.includes(k)?'Copied ✓':'Copy'}</button></div>`).join('')}</section>`:'')+`<section><h2>World</h2><div class="row">${Object.entries(WORLDS).map(([k,v])=>`<button data-a="world" data-n="${k}" class="${k===world?'on':''}" aria-pressed="${k===world}">${v}</button>`).join('')}</div></section><section><h2>Account</h2><div class="row"><input id="name" value="${esc(S.name)}" maxlength="16" aria-label="Username"><button data-a="rename">Save name</button></div><div class="row"><input id="old" type="password" placeholder="Current password" aria-label="Current password"></div><div class="row"><input id="pass" type="password" placeholder="New password" aria-label="New password"><button data-a="repass">Change</button></div><p id="msg" role="alert"></p><button data-a="logout">Log out</button></section>
     <section>${asking?'<p>Reset what? This can’t be undone.</p><div class="row"><button data-a="month">This month</button><button data-a="all">Everything</button><button data-a="cancel">Cancel</button></div>':'<button data-a="ask">Reset</button>'}</section>`;
   }
   $('body').innerHTML=`<section class="hero">${art(av,64)}<div>Hi, ${esc(S.name)}!<br>Level ${Math.floor(xp/20)+1} · ${xp} XP<div class="bar"><i style="width:${xp%20*5}%"></i></div></div></section>
@@ -366,6 +382,7 @@ $('body').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset.a,id=+b.dataset.id,n=b.dataset.n;
   flash='';
+  if(a==='copy'){navigator.clipboard.writeText(n).catch(()=>{});S.copied=[...(S.copied||[]),n].slice(-30);save();return render()}
   if(['login','signup','switch','rename','repass','logout'].includes(a))return account(a);
   roll(S,today());
   if(a==='tick'){
