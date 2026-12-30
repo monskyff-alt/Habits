@@ -75,13 +75,18 @@ button{transition:transform .25s cubic-bezier(.3,2.5,.5,1)}button:active{transfo
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#party{display:none}}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// ADD BUYERS HERE, one line each, between the { }. Make a line at yourlink/#make
-const ACCOUNTS = {"billy": "s5uy7ma4sna:V9w+45b8wa8NAnKrGrSIYIg/CoxjVd5U3TcsJ26UZCQ=", "test": "ytetaep6qo:vXMlLydTQ4ACXj94ZtOXDhD9nicIWhmcpUQ2g5CHfs4=",
-
+// ISI DI SINI: salin dari Firebase > Project settings > Your apps (Web)
+const FIREBASE = {
+  apiKey: 'AIzaSyAr-0xSEbnFCi8uCUxEKDy39ldOl0cODLI',
+  authDomain: 'habit-quests-234ee.firebaseapp.com',
+  databaseURL: 'https://habit-quests-234ee-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: 'habit-quests-234ee',
+  appId: '1:898358883996:web:892972ab11f3fcae9a5f59'
 };
-// Optional: paste your Firebase Realtime Database URL here to rank all buyers together
-const BOARD_URL = '';
 </script>
 </head>
 <body>
@@ -167,7 +172,7 @@ function roll(s,now){
 }
 console.assert(roll({month:'2026-01',start:'2026-01-31',habits:[{id:1}],checks:{'2026-01-31':[1]},trophies:[]},'2026-02-01').trophies[0].pct===100,'rollover check failed');
 
-const ID={'Make an account':'Buat akun','Log in':'Masuk','Username':'Nama pengguna','Password':'Kata sandi','Account line':'Baris akun','Make line':'Buat baris','Username: 3 to 16 letters or numbers. Password: at least 8 characters.':'Nama: 3–16 huruf atau angka. Kata sandi: minimal 8 karakter.','Copy this line into ACCOUNTS.':'Salin baris ini ke ACCOUNTS.','Copied. Paste it into ACCOUNTS.':'Tersalin. Tempel ke ACCOUNTS.','Checking…':'Memeriksa…','Wrong username or password.':'Nama pengguna atau kata sandi salah.','Use 3 to 16 letters, numbers, _ . or -':'Pakai 3–16 huruf, angka, _ . atau -','That username is taken.':'Nama pengguna sudah dipakai.','Username changed.':'Nama pengguna diganti.','Use at least 8 characters.':'Minimal 8 karakter.','Current password is wrong.':'Kata sandi lama salah.','Password changed.':'Kata sandi diganti.','Saved on this phone':'Tersimpan di HP ini','This browser blocks saving.':'Browser ini memblokir penyimpanan.','Could not reach the leaderboard.':'Papan peringkat tidak bisa dihubungi.',
+const ID={'Create account':'Buat akun','Purchase code':'Kode beli','I have a code':'Punya kode beli','Firebase is not set up yet.':'Firebase belum diatur.','That code is wrong or already used.':'Kode salah atau sudah dipakai.','Use 3 to 16 letters, numbers, _ or -':'Pakai 3–16 huruf, angka, _ atau -','Saving…':'Menyimpan…','Saved':'Tersimpan','Not saved. Check your connection.':'Belum tersimpan. Cek internet.','Check your connection.':'Cek internet.','Something went wrong. Try again.':'Ada masalah. Coba lagi.','Make an account':'Buat akun','Log in':'Masuk','Username':'Nama pengguna','Password':'Kata sandi','Account line':'Baris akun','Make line':'Buat baris','Username: 3 to 16 letters or numbers. Password: at least 8 characters.':'Nama: 3–16 huruf atau angka. Kata sandi: minimal 8 karakter.','Copy this line into ACCOUNTS.':'Salin baris ini ke ACCOUNTS.','Copied. Paste it into ACCOUNTS.':'Tersalin. Tempel ke ACCOUNTS.','Checking…':'Memeriksa…','Wrong username or password.':'Nama pengguna atau kata sandi salah.','Use 3 to 16 letters, numbers, _ . or -':'Pakai 3–16 huruf, angka, _ . atau -','That username is taken.':'Nama pengguna sudah dipakai.','Username changed.':'Nama pengguna diganti.','Use at least 8 characters.':'Minimal 8 karakter.','Current password is wrong.':'Kata sandi lama salah.','Password changed.':'Kata sandi diganti.','Saved on this phone':'Tersimpan di HP ini','This browser blocks saving.':'Browser ini memblokir penyimpanan.','Could not reach the leaderboard.':'Papan peringkat tidak bisa dihubungi.',
 'Today’s quests':'Misi hari ini','Perfect day!':'Hari sempurna!','Add':'Tambah','New habit':'Kebiasaan baru','Habit name':'Nama kebiasaan','Edit habits':'Ubah kebiasaan','Done editing':'Selesai','No quests yet. Tap Edit habits to add one.':'Belum ada misi. Ketuk Ubah kebiasaan.','Month progress':'Progres bulan','Daily progress':'Progres harian','Achievements':'Pencapaian','Finish this month to earn your first trophy.':'Selesaikan bulan ini untuk piala pertamamu.',
 'My name':'Namaku','Show name':'Tampilkan','Anonymous':'Anonim','Pick one to join the ranking.':'Pilih satu untuk ikut peringkat.','Most trophies':'Piala terbanyak','Most XP':'XP terbanyak','Highest level':'Level tertinggi','Ranking all players.':'Peringkat semua pemain.','Ranking players on this phone.':'Peringkat pemain di HP ini.','Sticker book':'Buku stiker','Tick quests to unlock. Tap a sticker to use it.':'Centang misi untuk membuka. Ketuk stiker untuk memakai.',cat:'kucing',frog:'katak',heart:'hati',star:'bintang',flame:'api',crown:'mahkota',
 'World':'Dunia','Grass sky':'Langit rumput','Night city':'Kota malam','Candy pastel':'Permen pastel','Snow winter':'Musim salju','Account':'Akun','Save name':'Simpan','Current password':'Kata sandi lama','New password':'Kata sandi baru','Change':'Ganti','Log out':'Keluar','Reset what? This can’t be undone.':'Reset apa? Tidak bisa dibatalkan.','This month':'Bulan ini','Everything':'Semua','Cancel':'Batal','Quests':'Misi','Stats':'Statistik','Ranks':'Peringkat','Stickers':'Stiker',Sun:'Min',Mon:'Sen',Tue:'Sel',Wed:'Rab',Thu:'Kam',Fri:'Jum',Sat:'Sab',
@@ -213,90 +218,96 @@ showLang();
 let S,id,sel,tab='quests',editing=false,asking=false,flash='';
 const note=t=>$('note').textContent=tr(t);
 const say=t=>{const m=$('msg');if(m)m.textContent=tr(t)};
-const low=t=>t.toLowerCase();
-const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
-function write(changes){
-  const all=read();all[id]={...all[id],...changes};
-  try{localStorage.setItem(KEY,JSON.stringify(all));note('Saved on this phone')}catch(e){note('This browser blocks saving.')}
-}
-const save=()=>write({name:S.name,data:S});
-// Slow hash, so passwords in this public file are harder to guess.
-async function hash(pass,salt){
-  const enc=t=>new TextEncoder().encode(t);
-  const key=await crypto.subtle.importKey('raw',enc(pass),'PBKDF2',false,['deriveBits']);
-  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc(salt),iterations:200000},key,256);
-  return btoa(String.fromCharCode(...new Uint8Array(bits)));
-}
-const newSalt=()=>Math.random().toString(36).slice(2);
-const valid=n=>/^[A-Za-z0-9_.-]{3,16}$/.test(n);
-const findId=name=>{const all=read();return Object.keys(ACCOUNTS).find(k=>low(all[k]?.name||k)===low(name))};
-// A password changed on this phone wins, until you replace that buyer's line.
-async function matches(k,pass){
-  const r=read()[k]||{},[salt,h]=r.hash&&r.base===ACCOUNTS[k]?[r.salt,r.hash]:ACCOUNTS[k].split(':');
-  return await hash(pass,salt)===h;
-}
-
-async function auth(a){
-  if(a==='logout'){S=null;online=null;editing=asking=false;tab='quests';note('');return render()}
-  const name=$('name').value.trim(),pass=$('pass').value;
-  if(a==='make'){
-    if(!valid(name)||pass.length<8)return say('Username: 3 to 16 letters or numbers. Password: at least 8 characters.');
-    const salt=newSalt(),line=`"${name}": "${salt}:${await hash(pass,salt)}",`;
-    $('line').value=line;$('line').select();say('Copy this line into ACCOUNTS.');
-    navigator.clipboard?.writeText(line).then(()=>say('Copied. Paste it into ACCOUNTS.'),()=>{});
-    return;
-  }
-  if(a==='login'){
-    say('Checking…');
-    const k=findId(name);
-    if(!k||!await matches(k,pass))return say('Wrong username or password.');
-    id=k;const r=read()[k]||{};
-    S=r.data||starter();S.name=r.name||k;sel=null;return render();
-  }
-  if(a==='rename'){
-    if(!valid(name))return say('Use 3 to 16 letters, numbers, _ . or -');
-    const other=findId(name);
-    if(other&&other!==id)return say('That username is taken.');
-    S.name=name;save();render();return say('Username changed.');
-  }
-  if(pass.length<8)return say('Use at least 8 characters.');
-  if(!await matches(id,$('old').value))return say('Current password is wrong.');
-  const salt=newSalt();
-  write({salt,hash:await hash(pass,salt),base:ACCOUNTS[id]});
-  $('old').value=$('pass').value='';say('Password changed.');
-}
-
-let online=null;
+let fb,db,ref,code,board={},making=false,busy=false;
+const valid=n=>/^[A-Za-z0-9_-]{3,16}$/.test(n);
 const stats=s=>{const xp=ticks(s.checks)+s.trophies.reduce((n,t)=>n+ticks(t.checks),0);return{xp,level:Math.floor(xp/20)+1,trophies:s.trophies.length}};
-function localRows(){
-  const all=read();all[id]={...all[id],name:S.name,data:S};
-  return Object.keys(ACCOUNTS).filter(k=>all[k]?.data).map(k=>({me:k===id,name:all[k].data.anon?'Anonymous':all[k].name||k,...stats(all[k].data)}));
+const nameRef=n=>db.ref('usernames/'+n.toLowerCase());
+function save(){
+  if(!ref)return;
+  note('Saving…');
+  const fail=()=>note('Not saved. Check your connection.');
+  ref.child('data').set(JSON.stringify(S)).then(()=>note('Saved'),fail);
+  // Players appear on the ranking only after they pick Show name or Anonymous.
+  if(S.anon!==undefined)db.ref('board/'+code).set({name:S.anon?'Anonymous':S.name,...stats(S)}).catch(fail);
 }
-// A random key, so the database never sees anyone's login name.
-function boardKey(){
-  let k=read()[id]?.key;
-  if(!k){k=newSalt()+newSalt();write({key:k})}
-  return k;
+function stop(redraw=true){
+  if(ref){ref.off();db.ref('board').off()}
+  ref=null;S=null;board={};
+  if(redraw){editing=asking=false;tab='quests';render()}
 }
-async function loadBoard(){
+// Live: a change on another phone shows up here too.
+function start(user){
+  stop(false);
+  ref=db.ref('users/'+user.uid);
+  ref.on('value',snap=>{
+    const v=snap.val();
+    if(!v){fb.signOut();return}
+    code=v.code;
+    if(!S||v.data!==JSON.stringify(S)){S=JSON.parse(v.data);render()}
+  },()=>say('Check your connection.'));
+  db.ref('board').on('value',snap=>{board=snap.val()||{};if(S&&tab==='ranks')render()});
+}
+async function account(a){
+  if(a==='switch'){making=!making;return render()}
+  if(!fb)return say('Firebase is not set up yet.');
+  if(a==='logout'){note('');return fb.signOut()}
+  const name=$('name').value.trim(),pass=$('pass').value;
   try{
-    const base=BOARD_URL.replace(/\/+$/,'')+'/board',key=boardKey();
-    const ok=r=>{if(!r.ok)throw 0;return r.json()};
-    // Nothing is uploaded until the player picks Show name or Anonymous.
-    if(S.anon!==undefined)await fetch(`${base}/${key}.json`,{method:'PUT',body:JSON.stringify({name:S.anon?'Anonymous':S.name,...stats(S)})}).then(ok);
-    const data=await fetch(base+'.json').then(ok);
-    // Anyone can write to the database, so force every value to a safe type.
-    online=Object.entries(data||{}).map(([k,v])=>({me:k===key,name:String(v.name),xp:+v.xp||0,level:+v.level||0,trophies:+v.trophies||0}));
-    if(S&&tab==='ranks')render();
-  }catch(e){note('Could not reach the leaderboard.')}
+    if(a==='login'){
+      say('Checking…');
+      const u=valid(name)&&(await nameRef(name).get()).val();
+      if(!u)return say('Wrong username or password.');
+      await fb.signInWithEmailAndPassword(u.email,pass);
+      return;
+    }
+    if(a==='signup'){
+      const c=$('code').value.trim().toUpperCase();
+      if(!/^[A-Z0-9-]{6,32}$/.test(c))return say('That code is wrong or already used.');
+      if(!valid(name))return say('Use 3 to 16 letters, numbers, _ or -');
+      if(pass.length<8)return say('Use at least 8 characters.');
+      say('Checking…');
+      if((await nameRef(name).get()).exists())return say('That username is taken.');
+      busy=true;
+      const email=Date.now().toString(36)+Math.random().toString(36).slice(2)+'@habitquest.app';
+      const {user}=await fb.createUserWithEmailAndPassword(email,pass);
+      try{await db.ref('codes/'+c).set(user.uid)}
+      catch(e){await user.delete();busy=false;return say('That code is wrong or already used.')}
+      await db.ref('users/'+user.uid).set({code:c,data:JSON.stringify({...starter(),name,avatar:'cat'})});
+      await nameRef(name).set({uid:user.uid,email});
+      busy=false;making=false;return start(user);
+    }
+    const user=fb.currentUser;
+    if(a==='rename'){
+      if(!valid(name))return say('Use 3 to 16 letters, numbers, _ or -');
+      const old=S.name;
+      if(name.toLowerCase()!==old.toLowerCase()){
+        if((await nameRef(name).get()).exists())return say('That username is taken.');
+        await nameRef(name).set({uid:user.uid,email:user.email});
+        await nameRef(old).remove();
+      }
+      S.name=name;save();render();return say('Username changed.');
+    }
+    if(pass.length<8)return say('Use at least 8 characters.');
+    await user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email,$('old').value));
+    await user.updatePassword(pass);
+    $('old').value=$('pass').value='';say('Password changed.');
+  }catch(e){
+    busy=false;
+    say(e.code==='auth/network-request-failed'?'Check your connection.':a==='login'?'Wrong username or password.':a==='repass'?'Current password is wrong.':'Something went wrong. Try again.');
+  }
+}
+function boot(){
+  render();
+  if(!FIREBASE.apiKey||!window.firebase)return say('Firebase is not set up yet.');
+  firebase.initializeApp(FIREBASE);fb=firebase.auth();db=firebase.database();
+  fb.onAuthStateChanged(user=>{if(!busy)user?start(user):stop()});
 }
 
 function draw(){
   const world=WORLDS[S&&S.world]?S.world:matchMedia('(prefers-color-scheme:dark)').matches?'night':'grass';
   if(document.body.dataset.world!==world){document.body.dataset.world=world;scene();weather(world)}
   if(!S){
-    const mk=location.hash==='#make';
-    $('body').innerHTML=`<section><h2>${mk?'Make an account':'Log in'}</h2><div class="row"><input id="name" placeholder="Username" aria-label="Username" autocapitalize="none" autocomplete="username"></div><div class="row"><input id="pass" type="password" placeholder="Password" aria-label="Password" autocomplete="${mk?'new-password':'current-password'}"></div><p id="msg" role="alert"></p>${mk?'<div class="row"><input id="line" readonly aria-label="Account line"></div>':''}<button data-a="${mk?'make':'login'}">${mk?'Make line':'Log in'}</button></section>`;
+    $('body').innerHTML=`<section><h2>${making?'Create account':'Log in'}</h2>${making?'<div class="row"><input id="code" placeholder="Purchase code" aria-label="Purchase code" autocapitalize="characters"></div>':''}<div class="row"><input id="name" maxlength="16" placeholder="Username" aria-label="Username" autocapitalize="none" autocomplete="username"></div><div class="row"><input id="pass" type="password" placeholder="Password" aria-label="Password" autocomplete="${making?'new-password':'current-password'}"></div><p id="msg" role="alert"></p><div class="row"><button data-a="${making?'signup':'login'}">${making?'Create account':'Log in'}</button><button data-a="switch">${making?'Back to log in':'I have a code'}</button></div></section>`;
     return;
   }
   const now=today();roll(S,now);
@@ -335,11 +346,11 @@ function draw(){
     <section><h2>Daily progress</h2>${chart}<div>Day ${day}: ${selPct}% done</div></section>
     <section><h2>Achievements</h2>${trophies||'Finish this month to earn your first trophy.'}</section>`;
   }else if(tab==='ranks'){
-    const rows=online||localRows();
-    const choice=`<section><h2>My name</h2><div class="row">${[[false,'Show name'],[true,'Anonymous']].map(([v,l])=>`<button data-a="privacy" data-n="${v}" class="${S.anon===v?'on':''}" aria-pressed="${S.anon===v}">${l}</button>`).join('')}</div>${S.anon===undefined&&BOARD_URL?'<div>Pick one to join the ranking.</div>':''}</section>`;
+    const rows=Object.entries(board).map(([k,v])=>({me:k===code,name:String(v.name),xp:+v.xp||0,level:+v.level||0,trophies:+v.trophies||0}));
+    const choice=`<section><h2>My name</h2><div class="row">${[[false,'Show name'],[true,'Anonymous']].map(([v,l])=>`<button data-a="privacy" data-n="${v}" class="${S.anon===v?'on':''}" aria-pressed="${S.anon===v}">${l}</button>`).join('')}</div>${S.anon===undefined?'<div>Pick one to join the ranking.</div>':''}</section>`;
     view=choice+[['Most trophies',p=>p.trophies,p=>p.trophies+' 🏆'],['Most XP',p=>p.xp,p=>p.xp+' XP'],['Highest level',p=>p.level,p=>'Lv '+p.level]].map(([title,val,show])=>
       `<section><h2>${title}</h2>${[...rows].sort((a,b)=>val(b)-val(a)||b.xp-a.xp).slice(0,10).map((p,i)=>`<div class="row rank ${p.me?'me':''}"><b>${['🥇','🥈','🥉'][i]||i+1}</b><span>${esc(p.name)}${p.me?' (you)':''}</span><span>${show(p)}</span></div>`).join('')}</section>`).join('')
-      +`<section>${online?'Ranking all players.':'Ranking players on this phone.'}</section>`;
+      +`<section>Ranking all players.</section>`;
   }else if(tab==='stickers'){
     view=`<section><h2>Sticker book</h2><p>Tick quests to unlock. Tap a sticker to use it.</p><div class="book">${Object.entries(ART).map(([n,[need]])=>`<button data-a="wear" data-n="${n}" class="${n===av?'on':''}" ${xp<need?'disabled':''}>${art(n)}<br>${xp<need?need+' XP':n}</button>`).join('')}</div></section>`;
   }else{
@@ -355,7 +366,7 @@ $('body').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset.a,id=+b.dataset.id,n=b.dataset.n;
   flash='';
-  if(['login','make','rename','repass','logout'].includes(a))return auth(a);
+  if(['login','signup','switch','rename','repass','logout'].includes(a))return account(a);
   roll(S,today());
   if(a==='tick'){
     const before=xpAll(),c=S.checks[sel]||[];
@@ -373,11 +384,10 @@ $('body').addEventListener('click',async e=>{
   else if(a==='wear')S.avatar=n;
   else if(a==='world')S.world=n;
   else if(a==='privacy')S.anon=n==='true';
-  else if(a==='tab'){tab=n;editing=false;scrollTo(0,0);if(n==='ranks'&&BOARD_URL)loadBoard()}
+  else if(a==='tab'){tab=n;editing=false;scrollTo(0,0)}
   asking=a==='ask';
   if(['tick','add','del','month','all','wear','world','privacy'].includes(a))save();
   render();
-  if(a==='privacy'&&BOARD_URL)loadBoard();
 });
 $('body').addEventListener('change',e=>{
   const v=e.target.value.trim();if(!v||!S)return;
@@ -386,13 +396,12 @@ $('body').addEventListener('change',e=>{
 });
 $('body').addEventListener('keydown',e=>{
   if(e.key!=='Enter')return;
-  const a=e.target.id==='new'?'add':e.target.id==='pass'&&!S?(location.hash==='#make'?'make':'login'):'';
+  const a=e.target.id==='new'?'add':e.target.id==='pass'&&!S?(making?'signup':'login'):'';
   if(a)document.querySelector(`[data-a="${a}"]`).click();
 });
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!editing&&S&&tab!=='account')render()});
 
-addEventListener('hashchange',render);
-render();
+boot();
 </script>
 </body>
 </html>
